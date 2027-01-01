@@ -1,0 +1,44 @@
+{{- /* Months are counted from the earliest start. CSS turns --s (first month),
+       --n (length) and --m (total) into bar positions; page.js refreshes the
+       total and the current job, so the chart stays right between builds. */ -}}
+{{- $jobs := .Site.Params.work -}}
+{{- $first := (index (sort $jobs "start") 0).start -}}
+{{- $origin := partial "home/month.html" $first -}}
+{{- $now := partial "home/month.html" (now.Format "2006-01") -}}
+{{- $total := add (sub $now $origin) 1 -}}
+<section class="work" id="work" data-origin="{{ $origin }}" style="--m:{{ $total }}">
+  <div class="in">
+    <h2>Work</h2>
+    <p class="note">Each bar is one month. Open a row to see what I did there.</p>
+    <div class="axis" aria-hidden="true"><div>
+      {{- range seq (add (int (substr $first 0 4)) 1) now.Year }}
+      {{- $s := sub (mul . 12) $origin }}
+      {{- if lt $s (sub $total 3) }}<span style="--s:{{ $s }}">{{ . }}</span>{{ end }}
+      {{- end }}</div></div>
+    <div id="jobs">
+      {{- range $i, $job := $jobs }}
+      {{- $s := sub (partial "home/month.html" .start) $origin }}
+      {{- $e := sub $now $origin }}
+      {{- with .end }}{{ $e = sub (partial "home/month.html" .) $origin }}{{ end }}
+      <details class="row"{{ if eq $i 0 }} open{{ end }}>
+        <summary>
+          <span><b>{{ .role }}</b><small>{{ .company }}</small></span>
+          <span class="track" aria-hidden="true"><i{{ if not .end }} class="now"{{ end }} style="--s:{{ $s }};--n:{{ add (sub $e $s) 1 }}"></i></span>
+          <span class="when">{{ .when }}</span>
+        </summary>
+        <ul class="did">
+          {{- range .did }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </details>
+      {{- end }}
+    </div>
+    <div class="edu">
+      <h3>Education</h3>
+      {{- range .Site.Params.education }}
+      <p><b>{{ .title }}</b><br>{{ .text }}</p>
+      {{- end }}
+    </div>
+  </div>
+</section>
