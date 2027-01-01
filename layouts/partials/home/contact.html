@@ -1,0 +1,24 @@
+{{- $p := .Site.Params -}}
+<section class="contact" id="contact">
+  <div class="in">
+    <div class="say">
+      <h2>{{ $p.contact.title }}</h2>
+      <p class="lead">{{ $p.contact.lead }}</p>
+      <p class="links"><a href="{{ $p.github }}">GitHub</a><a href="{{ $p.linkedin }}">LinkedIn</a><a href="{{ $p.resume | relURL }}">Résumé</a></p>
+    </div>
+    <form id="note" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="{{ $p.contact.web3formsKey }}">
+      <input type="hidden" name="from_name" value="{{ .Site.Title }} portfolio">
+      <input type="hidden" name="subject" value="New message from your portfolio">
+      {{- /* Honeypot: hidden from people, catches bots. */}}
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><label for="n-name">Name</label><input id="n-name" name="name" autocomplete="name" required></div>
+      <div><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="w"><label for="n-msg">Message</label><textarea id="n-msg" name="message" rows="5" required></textarea></div>
+      <div class="w"><button class="btn" type="submit">Send message</button>
+      <p class="status" id="note-status" role="status"></p></div>
+    </form>
+  </div>
+  <div class="stage word" id="stage-word" role="img" aria-label="DHIA, spelled out by the cluster’s GPUs"></div>
+  <footer class="in"><span>© {{ now.Year }} {{ .Site.Title }}</span><a href="#stack">Stack</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#top">Back to top</a></footer>
+</section>

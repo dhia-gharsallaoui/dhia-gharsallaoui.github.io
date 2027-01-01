@@ -1,15 +1,21 @@
-{{ define "title" }}{{ .Site.Title }} | {{ .Site.Params.hero.subtitle | default "AI Infrastructure Architect" }}{{ end }}
+{{ define "title" }}{{ .Site.Title }} | {{ .Site.Params.role }}{{ end }}
 
 {{ define "main" }}
-  {{ partial "redesign/nav.html" . }}
-  <main id="top">
-    {{ partial "redesign/hero.html" . }}
-    {{ partial "redesign/about.html" . }}
-    {{ partial "redesign/experience.html" . }}
-    {{ partial "redesign/projects.html" . }}
-    {{ partial "redesign/skills.html" . }}
-    {{ partial "redesign/education.html" . }}
-    {{ partial "redesign/contact.html" . }}
-  </main>
-  {{ partial "redesign/footer.html" . }}
+<a class="skip" href="#stack">Skip to content</a>
+{{ partial "home/nav.html" . }}
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="top">
+  {{ partial "home/hero.html" . }}
+  {{ partial "home/stack.html" . }}
+  {{ partial "home/work.html" . }}
+  {{ partial "home/projects.html" . }}
+  {{ partial "home/contact.html" . }}
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/scene.js" | relURL }}" defer></script>
+<script src="{{ "js/page.js" | relURL }}" defer></script>
+<script src="{{ "js/contact.js" | relURL }}" defer></script>
+<script src="{{ "js/sonde.js" | relURL }}" defer></script>
 {{ end }}

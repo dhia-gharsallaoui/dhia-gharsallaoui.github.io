@@ -1,0 +1,12 @@
+<section class="stack" id="stack">
+  <div class="stagewrap"><div class="stage" id="stage-stack"></div></div>
+  <div class="in">
+    {{- range $i, $layer := .Site.Params.stack }}
+    <article class="layer" data-layer="{{ $i }}">
+      <h2>{{ .title }}</h2>
+      <p>{{ .text }}</p>
+      <p class="tools">{{ .tools }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>

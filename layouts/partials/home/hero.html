@@ -1,0 +1,25 @@
+{{- $p := .Site.Params -}}
+<section class="hero" id="hero">
+  <div class="in">
+    <div class="say">
+      <h1>{{ $p.hero.title | safeHTML }}</h1>
+      <p class="lead">{{ $p.hero.lead }}</p>
+      <p class="cta"><a class="btn" href="#contact">Get in touch</a><a class="btn quiet" href="{{ $p.resume | relURL }}">Read my résumé</a></p>
+    </div>
+    <div class="stage" id="stage-hall"></div>
+    <form class="job" id="job">
+      <fieldset>
+        <legend>This cluster is a simulation with 4,096 GPUs. Give it a job.</legend>
+        <div class="pick">
+          {{- range slice 8 64 256 1024 }}
+          <label><input type="radio" name="gpus" id="g{{ . }}" value="{{ . }}"{{ if eq . 256 }} checked{{ end }}><span>{{ lang.FormatNumber 0 . }}</span></label>
+          {{- end }}
+          <span class="unit">GPUs</span>
+          <button class="btn hi" type="submit">Schedule job</button>
+        </div>
+      </fieldset>
+      <p class="status" id="status" role="status">The scheduler is running in your browser.</p>
+    </form>
+  </div>
+  <p class="tip" id="tip" hidden></p>
+</section>

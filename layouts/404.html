@@ -1,0 +1,11 @@
+{{ define "title" }}Page not found | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<main class="lost">
+  <div class="in">
+    <h1>This page isn’t here.</h1>
+    <p class="lead">The link may be old, or the address may have a typo.</p>
+    <p class="cta"><a class="btn" href="{{ "/" | relURL }}">Go to the home page</a></p>
+  </div>
+</main>
+{{ end }}

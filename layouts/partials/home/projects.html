@@ -1,0 +1,37 @@
+{{- $p := .Site.Params.projects -}}
+<section class="oss" id="projects">
+  <div class="in">
+    <h2>Projects</h2>
+    <article class="sonde" id="sonde">
+      <div class="map" id="map" role="img" aria-label="Animated map of a network. It draws itself, one firewall fails and cuts off a rack of servers, then the path comes back."></div>
+      <div class="say">
+        <h3>{{ $p.sonde.title }}</h3>
+        <p>{{ $p.sonde.text }}</p>
+        <p class="tools">{{ $p.sonde.note }}</p>
+      </div>
+    </article>
+    <h3 class="sub" id="open-source">Open source</h3>
+    {{- range $p.featured }}
+    <article class="feat{{ with .style }} {{ . }}{{ end }}">
+      <div>
+        <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+        <p>{{ .text }}</p>
+        <p class="tools">{{ .tools }}</p>
+      </div>
+      <a class="shot{{ with .ground }} {{ . }}{{ end }}" href="{{ .url }}" tabindex="-1" aria-hidden="true">
+        {{- if .imageStill -}}
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="{{ .imageStill | relURL }}"><img src="{{ .image | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="" loading="lazy"></picture>
+        {{- else -}}
+        <img{{ if .imageDark }} class="on"{{ end }} src="{{ .image | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="" loading="lazy">
+        {{- if .imageDark }}<img class="off" src="{{ .imageDark | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="" loading="lazy">{{ end }}
+        {{- end -}}
+      </a>
+    </article>
+    {{- end }}
+    <ul class="list">
+      {{- range $p.more }}
+      <li><a href="{{ .url }}">{{ .title }}</a><span>{{ .text }}</span><small>{{ .note }}</small></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

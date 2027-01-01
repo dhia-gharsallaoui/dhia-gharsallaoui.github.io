@@ -15,6 +15,7 @@ outputs:
 pagination:
   pagerSize: 3
 enableRobotsTXT: true
+disableKinds: ["taxonomy", "term"]
 googleAnalytics: G-2Q12XBPN53
 
 markup:
@@ -22,458 +23,159 @@ markup:
     renderer:
       unsafe: true
 
-# Menus:
-  # main:
-    # - identifier: blog
-    #   name: Blog
-    #   title: Blog posts
-    #   url: /blog
-    #   weight: 1
-    # - identifier: projects
-    #   name: Projects
-    #   title: Projects
-    #   url: /projects
-    #   weight: 2
-    #
 params:
   title: "Dhia Gharsallaoui"
-  description: "AI Infrastructure Architect building multi-tenant GPU platforms, cloud-native systems, and agentic AI infrastructure"
+  role: "AI Infrastructure Architect"
+  description: "Dhia Gharsallaoui, AI infrastructure architect. GPU platforms end to end: bare metal, private networks, Kubernetes and the agents that help run it."
   favicon: "/fav.png"
-  useBootstrapCDN: false
-  animate: true
-  mathjax: true
-  customCSS: true
-
-  theme:
-    defaultTheme: "light"
-
-  font:
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.5
-    textAlign: left
-
-  color:
-    textColor: "#2d3748"
-    secondaryTextColor: "#718096"
-    textLinkColor: "#00b4d8"
-    backgroundColor: "#ffffff"
-    secondaryBackgroundColor: "#f8fafc"
-    primaryColor: "#0077b6"
-    secondaryColor: "#caf0f8"
-
-  navbar:
-    align: ms-auto
-    brandName: "Dhia Gharsallaoui"
-    disableSearch: true
-    stickyNavBar:
-      enable: true
-      showOnScrollUp: true
-    menus:
-      disableAbout: false
-      disableExperience: false
-      disableEducation: false
-      disableProjects: false
-      disableAchievements: false
-      disableContact: false
+  resume: "/assets/resume.pdf"
+  github: "https://github.com/dhia-gharsallaoui"
+  linkedin: "https://www.linkedin.com/in/gharsallaoui-dhia-eddine/"
 
   hero:
-    enable: true
-    intro: "Hi, I'm"
-    title: "Dhia Gharsallaoui"
-    subtitle: "AI Infrastructure Architect & Senior SRE"
-    eyebrow: "CLOUD · GPU · AI · AGENTIC INFRASTRUCTURE"
-    content: "Building production-grade AI infrastructure at scale. I architect Kubernetes and GPU platforms, multi-cloud and edge deployments, and the agentic-AI layer on top — from LLM gateways to AI-driven operations and infrastructure automation."
-    image: /images/profile.jpg
-    # Redesign hero: accent phrase highlighted in the headline (must appear in title)
-    headlineAccent: "Gharsallaoui"
-    stats:
-      - value: "5+ yrs"
-        label: "AI infra & cloud-native"
-      - value: "1000s"
-        label: "GPUs orchestrated"
-      - value: "Multi-cloud"
-        label: "sovereign & edge"
-    button:
-      enable: true
-      name: "View Resume"
-      url: "/assets/resume.pdf"
-      download: true
-      newPage: false
-    socialLinks:
-      fontAwesomeIcons:
-        - icon: fab fa-github
-          url: https://github.com/dhia-gharsallaoui
-        - icon: fab fa-linkedin
-          url: https://www.linkedin.com/in/gharsallaoui-dhia-eddine/
+    # &nbsp; keeps the last words on one line.
+    title: "I build the clusters AI&nbsp;runs&nbsp;on."
+    lead: "I’m an AI infrastructure architect based in France. I design GPU platforms end to end: bare metal, private networks between sites, Kubernetes, and the agents that help run it all."
 
-  about:
-    enable: true
-    title: "About Me"
-    image: "/images/profile.jpg"
-    content: |-
-      A Senior SRE and AI Infrastructure Architect with 5+ years of experience across cloud-native systems and GPU platforms. I architect and operate production-grade GPU infrastructure, Kubernetes platforms, and multi-cloud/edge orchestration for AI workloads at scale — and increasingly, the agentic-AI layer that runs and automates them.
+  # Exactly four layers: the 3D scene draws one level for each, bottom to top.
+  stack:
+    - title: "It starts with bare metal."
+      text: "Customer servers and VMs join the platform as managed worker nodes. Their GPUs are enabled automatically, and upgrades happen without downtime."
+      tools: "NVIDIA H100 and A10G, AMD MI300, PXE, Redfish, nvidia-device-plugin, ROCm gpu-operator, JuiceFS"
+    - title: "A private network joins the sites."
+      text: "One control plane reaches sovereign, edge and on-premises datacenters over private links. Each tenant is isolated from the others, and managed services have no public endpoint."
+      tools: "Cilium, eBPF, WireGuard, Skupper, Azure private networking, service discovery, load balancing"
+    - title: "Kubernetes places the work."
+      text: "Custom operators and gRPC services schedule training and inference across clusters and clouds. Every change ships through Git, and every layer reports metrics, logs and traces."
+      tools: "Go operators, AKS, FluxCD, ArgoCD, Helm, Terraform, Pulumi, Ansible, Temporal, Prometheus, Grafana, OpenTelemetry, Loki"
+    - title: "Agents help run it."
+      text: "Coding agents write and validate the infrastructure code from a plain description. An operations agent detects and triages incidents through read-only, audited tools."
+      tools: "Model Context Protocol, LangGraph, LLM gateways, agentic infrastructure-as-code, Python, Rust, TypeScript"
 
-      I'm passionate about 🤖 AI infrastructure, ☸️ Kubernetes orchestration, 🎮 GPU computing, 🧠 agentic systems, and ⚡ high-performance distributed systems. My approach pairs deep technical expertise with architecture leadership on mission-critical AI platforms.
-
-      Currently architecting a multi-tenant sovereign GPU cloud platform at Dapple — extending managed Kubernetes into sovereign and edge datacenters at a scale of thousands of GPUs — and contributing to cloud-native open-source projects.
-    skills:
-      enable: true
-      title: "Technologies I work with:"
-      items:
-        - "GPU Infrastructure (Nvidia H100, A10G, AMD MI300)"
-        - "Kubernetes Orchestration"
-        - "Kubernetes Operators Development"
-        - "AI Workload Orchestration"
-        - "Training & Inference Pipelines"
-        - "Multi-Cloud GPU Computing"
-        - "Bare Metal GPU Clusters"
-        - "nvidia-device-plugin"
-        - "ROCm gpu-operator"
-        - "Agentic AI Infrastructure"
-        - "AI Agents (LangGraph)"
-        - "Model Context Protocol (MCP)"
-        - "LLM / AI Gateways"
-        - "Agentic Infrastructure-as-Code"
-        - "Multi-Tenant Platform Architecture"
-        - "Azure Kubernetes Service (AKS)"
-        - "Entra ID / Workload Identity"
-        - "Cilium / eBPF Networking"
-        - "Temporal Workflows"
-        - "WireGuard Cross-Site Networking"
-        - "Bare-Metal Provisioning (PXE / Redfish)"
-        - "Sovereign & Edge Kubernetes"
-        - "Go (Golang) - Expert"
-        - "Python - Production"
-        - "Rust"
-        - "Scala"
-        - "TypeScript"
-        - "Bash/Shell Scripting"
-        - "Terraform IaC"
-        - "Pulumi IaC"
-        - "Ansible Configuration"
-        - "ArgoCD GitOps"
-        - "FluxCD GitOps"
-        - "Helm Charts"
-        - "Docker Containerization"
-        - "AWS"
-        - "Azure"
-        - "Scaleway"
-        - "gRPC Services"
-        - "REST APIs"
-        - "Microservices Architecture"
-        - "Event-Driven Systems"
-        - "Domain-Driven Design"
-        - "High Availability Design"
-        - "Skupper Edge Networking"
-        - "Low-Latency Networking"
-        - "Cross-Cluster Communication"
-        - "Service Discovery"
-        - "Load Balancing"
-        - "Prometheus & Grafana"
-        - "OpenTelemetry"
-        - "Distributed Tracing"
-        - "Loki Log Aggregation"
-        - "Alerting & Incident Response"
-        - "Performance Monitoring"
-        - "SLI/SLO Implementation"
-        - "Apache Kafka"
-        - "NATS"
-        - "PostgreSQL"
-        - "TimescaleDB"
-        - "Redis Caching"
-        - "Apache Druid"
-        - "JuiceFS Distributed Storage"
-        - "Data Modeling"
-        - "GitHub Actions"
-        - "GitLab CI/CD"
-        - "Jenkins Pipelines"
-
-  experience:
-    enable: true
-    items:
-      - job: "AI Infrastructure Architect"
-        company: "Dapple"
-        date: "April 2026 - Present"
-        content: |
-          Technical lead and architect for a multi-tenant GPU cloud platform that extends managed Kubernetes into sovereign and edge datacenters at a scale of thousands of GPUs — owning the stack end-to-end, from cross-site GPU networking and node provisioning to the agentic infrastructure and AI-driven operations layers on top.
-
-          Key Achievements:
-          - Architected an end-to-end multi-tenant platform running customer AI and GPU workloads on Kubernetes worker nodes hosted in sovereign and edge datacenters, joined to a centrally managed control plane over private connectivity at a scale of thousands of GPUs
-          - Led the adoption and integration of upstream open-source Kubernetes projects (Unbounded, AKS Flex Node) as the platform's node-layer foundation, letting customer bare-metal and virtual machines join as fully managed worker nodes with automatic GPU enablement and zero-downtime upgrades; built the validation environment that proved cross-site node join and GPU workload scheduling ahead of rollout
-          - Designed the private connectivity and network architecture linking the control plane and customer environments to sovereign and on-premises datacenters, with strict per-tenant isolation and private-only access to managed services, delivered as modular, staged infrastructure-as-code
-          - Built the cloud control-plane landing zone on a multi-subscription, GitOps-driven architecture with workload identity and least-privilege, just-in-time access; stood up an AI gateway providing governed, cost-controlled, and safety-filtered access to large language models as a shared platform capability
-          - Pioneered an agentic Infrastructure-as-Code model in which AI coding agents generate, validate, and evolve cloud infrastructure from natural-language intent with no hand-written infrastructure code — inverting the traditional IaC expertise bottleneck and accelerating safe infrastructure change
-          - Created an agentic operations (NOC) assistant for AI-assisted detection and triage, exposing curated, read-only, fully audited telemetry tools to a per-customer AI agent runtime built on Model Context Protocol (MCP) servers, pairing agent autonomy with strict security and access controls
-          - Set technical direction and engineering standards across the platform portfolio — GitOps, test-driven development, security-by-default, and an AI-agent-native development workflow — driving architecture reviews and mentoring engineers across interdependent initiatives
-
-      - job: "Infrastructure Team Lead"
-        company: "FlexAI"
-        companyUrl: "https://flex.ai"
-        date: "September 2025 - June 2026"
-        featuredLink:
-          enable: true
-          name: "Company Website"
-          url: "https://flex.ai"
-        content: |
-          Building production-grade infrastructure for AI-as-a-Service platform, orchestrating multi-cloud GPU compute for training, inference, and AI workloads at scale.
-
-          Key Achievements:
-          - Architected and built stable, zero-maintenance Kubernetes infrastructure spanning multi-cloud and bare metal environments (AWS, Azure, Sesterce, Scaleway)
-          - Set up and configured FluxCD for GitOps-based continuous deployment, enabling declarative infrastructure management and automated reconciliation across clusters
-          - Created custom Helm charts for application deployments, standardizing packaging and configuration management across multi-cluster environments
-          - Designed and delivered FlexAI-managed customer-facing product enabling "Bring Your Own Compute" on AWS and Azure, defining architecture, building core services, and streamlining deployment workflows
-          - Brought up, configured, and performance-tuned GPU-based compute infrastructure (Nvidia A10G, H100, AMD MI300), ensuring high reliability and throughput across distributed AI workloads
-          - Built gRPC services for cross-cluster workload scheduling, enabling efficient orchestration and coordination of AI jobs across geographically distributed Kubernetes clusters
-          - Designed and implemented custom Kubernetes operators for workload management, automating complex orchestration patterns for AI training and inference jobs
-          - Integrated and managed GPU Kubernetes operators including nvidia-device-plugin and ROCm gpu-operator, ensuring proper resource allocation and comprehensive monitoring of GPU utilization
-          - Investigated and deployed low-latency networking solutions and edge cluster serving (Skupper) for distributed AI workloads
-          - Contributed high-scalability data layer with cross-cloud/region support using JuiceFS for distributed storage across heterogeneous infrastructure
-          - Established SRE best practices by building robust observability pipelines and monitoring systems, delivering actionable metrics and distributed tracing to accelerate debugging and improve service reliability
-          - Collaborated closely with runtime teams to ensure AI workloads run smoothly, addressing infrastructure bottlenecks and optimizing resource utilization
-          - Actively reviewed design documents across teams to ensure cross-functional and business alignment on architectural decisions
-
-      - job: "Lead Backend/DevOps Engineer"
-        company: "Perplex"
-        companyUrl: "#"
-        date: "April 2025 - September 2025"
-        content: |
-          Led backend architecture and infrastructure operations for an on-chain trading platform serving DeFi protocols and traders.
-
-          Key Achievements:
-          - Designed and implemented complete infrastructure architecture from scratch, including network topology, security policies, and scalability frameworks
-          - Provisioned multi-cloud infrastructure using Terraform across Digital Ocean and OVHCloud platforms, ensuring cost optimization and geographic redundancy
-          - Integrated Ansible for automated configuration management and deployed Kubernetes clusters with ArgoCD for GitOps-based continuous deployment
-          - Architected and implemented high-performance trading backend systems in Golang, handling real-time price feeds and order execution
-          - Built robust on-chain data ingestion pipelines processing millions of transactions daily with sub-second latency requirements
-          - Established system architecture patterns for high-availability trading infrastructure with zero-downtime deployments
-          - Implemented comprehensive monitoring and alerting systems for trading operations and infrastructure health
-
-      - job: "Solution Architect"
-        company: "Skilld"
-        companyUrl: "https://skilld.cloud/"
-        date: "August 2021 - April 2025"
-        featuredLink:
-          enable: true
-          name: "Company Website"
-          url: "https://skilld.cloud/"
-        content: |
-          Designed and implemented scalable backend systems and cloud-native solutions with focus on distributed architectures.
-
-          Key Achievements:
-          - Architected and developed high-performance microservices in Go using domain-driven design principles
-          - Built event-driven backend systems using Apache Kafka and NATS, processing millions of messages daily
-          - Designed and maintained multi-cluster Kubernetes infrastructure supporting 50+ microservices
-          - Implemented comprehensive API architectures with REST and gRPC services achieving 99.9% uptime
-          - Developed stream processing pipelines using Apache Spark for real-time data analytics and transformation
-          - Built monitoring and observability systems using Prometheus, Grafana, and distributed tracing
-          - Established database optimization strategies with PostgreSQL and Redis, reducing query times by 60%
-          - Provisioned and managed cloud infrastructure using Terraform on Digital Ocean and OVH
-          - Implemented GitOps workflows using ArgoCD for automated deployments and configuration management
-          - Built comprehensive CI/CD pipelines reducing deployment time from hours to minutes
-          - Implemented SSO integration and security hardening practices for production systems
-
-      - job: "Blockchain Engineer"
-        company: "ChainsAtlas"
-        date: "March 2024 - April 2025"
-        featuredLink:
-          enable: true
-          name: "Company Website"
-          url: "https://chainsatlas.com/"
-        content: |
-          Specialized in blockchain backend development and cross-chain protocol implementation.
-
-          Key Projects:
-          - Architected and implemented multi-chain bridge protocols in Go connecting EVM-compatible chains with XRPL
-          - Developed smart contracts in Solidity and deployed across multiple EVM blockchains
-          - Built comprehensive backend systems for smart contract interactions, including automated deployment pipelines
-          - Implemented cryptographic validation systems for cross-chain asset transfers and multi-signature operations
-          - Designed blockchain-agnostic APIs enabling seamless protocol deployment across multiple networks
-          - Built robust transaction processing engines with advanced retry mechanisms and comprehensive error handling
-          - Developed real-time blockchain monitoring systems with alerting for transaction failures and network issues
-          - Contributed to RWAFi protocol development, building smart contracts in Solidity for institutional-grade real-world asset infrastructure that bridges DeFi liquidity with traditional finance security
-          - Worked on blockchain wallet extension development, adding EVM-based blockchain support to enhance multi-chain wallet functionality and cross-chain asset management
-
-      - job: "Software Engineer"
-        company: "idatase GmbH"
-        date: "January 2024 - March 2024"
-        featuredLink:
-          enable: true
-          name: "Company Website"
-          url: "https://netlume.net/"
-        content: |
-          Developed scalable data ingestion and processing systems.
-
-          Achievements:
-          - Developed scalable data ingestion pipeline using Python/Flask and PostgreSQL
-          - Implemented containerized microservices using Docker Compose and Kubernetes
-          - Created automated testing and deployment pipeline using GitHub Actions
-          - Designed real-time metrics collection system
+  # start and end are "YYYY-MM" and set the bar on the career chart.
+  # Leave end out for the current job.
+  work:
+    - role: "AI Infrastructure Architect"
+      company: "Dapple"
+      start: "2026-04"
+      when: "Apr 2026 to now"
+      did:
+        - "Technical lead for a multi-tenant GPU cloud. Customer workloads run on Kubernetes workers in sovereign and edge datacenters, joined to one managed control plane over private links, at a scale of thousands of GPUs."
+        - "Led the adoption of two open source projects, Unbounded and AKS Flex Node, as the platform’s node layer."
+        - "Introduced infrastructure-as-code that coding agents write and validate, with no hand-written infrastructure code."
+        - "Built an operations assistant that detects and triages incidents through read-only, audited tools on Model Context Protocol."
+    - role: "Infrastructure Team Lead"
+      company: "FlexAI"
+      start: "2025-09"
+      end: "2026-06"
+      when: "Sep 2025 to Jun 2026"
+      did:
+        - "Designed and delivered Bring Your Own Compute, the customer-facing product for running FlexAI on AWS and Azure accounts."
+        - "Ran Kubernetes across AWS, Azure, Sesterce, Scaleway and bare metal, deployed with FluxCD."
+        - "Set up and tuned NVIDIA H100 and A10G and AMD MI300 clusters for training and inference."
+        - "Wrote the operators and gRPC services that schedule AI jobs across clusters."
+    - role: "Lead Backend and DevOps Engineer"
+      company: "Perplex"
+      start: "2025-04"
+      end: "2025-09"
+      when: "Apr to Sep 2025"
+      did:
+        - "Designed the infrastructure for an on-chain trading platform from scratch, on DigitalOcean and OVHcloud."
+        - "Built the trading backend in Go, covering live price feeds and order execution."
+        - "Built ingestion pipelines that process millions of on-chain transactions a day with sub-second latency."
+    - role: "Blockchain Engineer"
+      company: "ChainsAtlas"
+      start: "2024-03"
+      end: "2025-04"
+      when: "Mar 2024 to Apr 2025"
+      did:
+        - "Built bridges in Go between EVM chains and XRPL, with cryptographic validation and multi-signature transfers."
+        - "Wrote and deployed Solidity contracts, including for the RWAFi protocol."
+        - "Built transaction engines with retries, plus live monitoring for failures."
+    - role: "Software Engineer"
+      company: "idatase GmbH"
+      start: "2024-01"
+      end: "2024-03"
+      when: "Jan to Mar 2024"
+      did:
+        - "Built a data ingestion pipeline with Python, Flask and PostgreSQL."
+        - "Automated testing and deployment with GitHub Actions, Docker Compose and Kubernetes."
+    - role: "Solution Architect"
+      company: "Skilld"
+      start: "2021-08"
+      end: "2025-04"
+      when: "Aug 2021 to Apr 2025"
+      did:
+        - "Ran multi-cluster Kubernetes for more than 50 microservices, with APIs at 99.9% uptime."
+        - "Built event-driven backends on Kafka and NATS that handle millions of messages a day."
+        - "Cut database query times by 60% through PostgreSQL and Redis work."
+        - "Took deployments from hours to minutes with ArgoCD and CI/CD pipelines."
 
   education:
-    enable: true
-    items:
-      - title: "Master's Degree in Computer Science"
-        school:
-          name: "MINES ParisTech"
-          url: "https://www.minesparis.psl.eu/"
-        date: "2020 - 2021"
-        content: |-
-          Minor in Mathematics
-          Focus on Distributed Systems and Cloud Computing
-        featuredLink:
-          enable: true
-          name: "View Institution"
-          url: "https://www.minesparis.psl.eu/"
-
-      - title: "Engineer's Degree in Industrial Engineering"
-        school:
-          name: "ENIT"
-          url: "http://www.enit.rnu.tn/"
-        date: "2018 - 2021"
-        content: |-
-          Minor in Data Science
-          Specialization in Big Data Analytics
-        featuredLink:
-          enable: true
-          name: "View Institution"
-          url: "http://www.enit.rnu.tn/"
+    - title: "Master’s degree in Computer Science"
+      text: "MINES ParisTech, 2020 to 2021. Distributed systems and cloud computing, with a minor in mathematics."
+    - title: "Engineer’s degree in Industrial Engineering"
+      text: "ENIT, 2018 to 2021. Big data analytics, with a minor in data science."
 
   projects:
-    enable: true
-    items:
-      - title: "Mage-ai"
-        content: "Implemented LDAP authentication, Apache Druid integration, and centralized logging system for this open-source data pipeline tool with 8K+ GitHub stars."
-        image: /images/projects/mage-ai.png
-        featured:
-          name: "View Project"
-          link: "https://github.com/mage-ai/mage-ai"
-        badges:
-          - "Python"
-          - "Apache Druid"
-          - "LDAP"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/mage-ai/mage-ai
-
-      - title: "Go-mail"
-        content: "Developed middleware architecture pattern and implemented OpenPGP encryption middleware with comprehensive test coverage."
-        image: /images/projects/go-mail.svg
-        featured:
-          name: "View Project"
-          link: "https://github.com/wneessen/go-mail/"
-        badges:
-          - "Go"
-          - "OpenPGP"
-          - "Middleware"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/wneessen/go-mail/
-
-      - title: "Go-RTE"
-        content: "Created a Go client library for RTE APIs with clean and uniform way to interact with different API endpoints."
-        image: /images/projects/go-rte.png
-        featured:
-          name: "View Project"
-          link: "https://github.com/dhia-gharsallaoui/gorte"
-        badges:
-          - "Go"
-          - "API"
-          - "Client Library"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/dhia-gharsallaoui/gorte
-
-      - title: "AuthGuard"
-        content: "Lightweight, high-performance authentication service designed for nginx's auth_request module. Provides composable authentication with pluggable providers, built-in caching, and comprehensive monitoring."
-        image: /images/projects/authguard.png
-        featured:
-          name: "View Project"
-          link: "https://github.com/dhia-gharsallaoui/authguard"
-        badges:
-          - "Go"
-          - "Nginx"
-          - "Authentication"
-          - "Caching"
-          - "Monitoring"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/dhia-gharsallaoui/authguard
-
-      - title: "Go ElevenLabs"
-        content: "Production-grade Go client library for the ElevenLabs Text-to-Speech API. Built with idiomatic Go practices, comprehensive error handling, and full support for streaming audio generation."
-        image: /images/projects/go-elevenlabs.png
-        featured:
-          name: "View Project"
-          link: "https://github.com/dhia-gharsallaoui/go-elevenlabs"
-        badges:
-          - "Go"
-          - "Text-to-Speech"
-          - "API Client"
-          - "Streaming"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/dhia-gharsallaoui/go-elevenlabs
-
+    sonde:
+      title: "Sonde"
+      text: "An infrastructure agent I’m building. It maps what you run and finds what broke."
+      note: "Private, in development"
+    # style: "flip" puts the picture on the left, "even" narrows it.
+    # imageDark is shown with the lights off, imageStill with reduced motion.
+    featured:
+      - title: "Balise"
+        url: "https://github.com/dhia-gharsallaoui/balise"
+        text: "A knowledge base that AI agents read before they answer. Pages are Markdown in Git. When an agent learns something it files a proposal, and a person accepts, edits or rejects it."
+        tools: "Go, React, PostgreSQL, Model Context Protocol"
+        style: "flip even"
+        ground: "violet"
+        image: "img/balise.gif"
+        imageStill: "img/balise-still.webp"
+        width: 800
+        height: 450
+      - title: "RouteBoard"
+        url: "https://github.com/dhia-gharsallaoui/routeboard"
+        text: "Every service in a Kubernetes cluster on one live page. It finds Ingress and HTTPRoute resources, checks their health and needs no configuration."
+        tools: "Go, React, Helm"
+        image: "img/routeboard-light.webp"
+        imageDark: "img/routeboard-dark.webp"
+        width: 1440
+        height: 900
       - title: "Kratos Admin UI"
-        content: "A modern, responsive admin interface for Ory Kratos identity management system. Features identity management, session monitoring, analytics dashboard, and schema inspection."
-        image: /images/projects/kratos-admin-ui.png
-        featured:
-          name: "View Project"
-          link: "https://github.com/dhia-gharsallaoui/kratos-admin-ui"
-        badges:
-          - "React"
-          - "TypeScript"
-          - "Ory Kratos"
-          - "Identity Management"
-        links:
-          - icon: fab fa-github
-            url: https://github.com/dhia-gharsallaoui/kratos-admin-ui
-
-  # achievements:
-  #   enable: true
-  #   items:
-  #     - title: "Scrum Fundamentals Certified (SFC™)"
-  #       content: "Professional certification in Scrum methodology and agile practices"
-  #       url: "https://www.scrumstudy.com/certification/verify?type=SFC&number=838205"
-  #       image: /images/scrum.jpg
-  #
-  #     - title: "Supervised Machine Learning: Regression"
-  #       content: "IBM certification in advanced machine learning techniques"
-  #       image: "/images/Supervised Machine Learning: Regression.jpg"
+        url: "https://github.com/dhia-gharsallaoui/kratos-admin-ui"
+        text: "An admin console for Ory Kratos and Hydra. Manage identities, sessions, courier messages and OAuth2 clients without touching the API."
+        tools: "TypeScript, Next.js, Ory"
+        style: "flip"
+        image: "img/kratos.webp"
+        width: 1440
+        height: 794
+    more:
+      - title: "AuthGuard"
+        url: "https://github.com/dhia-gharsallaoui/authguard"
+        text: "An authentication service for nginx auth_request. Chain providers such as Firebase, IP allowlists and API keys."
+        note: "Go"
+      - title: "go-elevenlabs"
+        url: "https://github.com/dhia-gharsallaoui/go-elevenlabs"
+        text: "A Go client for the ElevenLabs text-to-speech API with streaming audio and no dependencies."
+        note: "Go"
+      - title: "gorte"
+        url: "https://github.com/dhia-gharsallaoui/gorte"
+        text: "A Go client for the data APIs of RTE, the French electricity grid operator."
+        note: "Go"
+      - title: "Mage"
+        url: "https://github.com/mage-ai/mage-ai"
+        text: "I added LDAP sign-in, an Apache Druid integration and centralized logging."
+        note: "Python, contributor"
+      - title: "go-mail"
+        url: "https://github.com/wneessen/go-mail"
+        text: "I designed its middleware system and wrote the OpenPGP encryption middleware."
+        note: "Go, contributor"
 
   contact:
-    enable: true
-    content: "Have a cloud, GPU or AI-infrastructure challenge? Send a note and I'll get back to you."
-    btnName: "Send message"
+    title: "Tell me what you’re building."
+    lead: "Cloud, GPU or AI infrastructure. Send a note and I’ll get back to you."
     # Web3Forms public access key — safe to expose (client-side only; routes
     # submissions to my inbox without revealing the address). Get one at web3forms.com.
     web3formsKey: "7dac2d7b-35a6-488b-b7c2-250ca7880713"
-
-  footer:
-    recentPosts:
-      path: "blog"
-      count: 3
-      title: "Latest Posts"
-      enable: true
-      disableFeaturedImage: false
-    socialNetworks:
-      github: https://github.com/dhia-gharsallaoui
-      linkedin: https://www.linkedin.com/in/gharsallaoui-dhia-eddine/
-
-  listPages:
-    disableFeaturedImage: false
-
-  singlePages:
-    socialShare: true
-    readTime:
-      enable: true
-      content: "min read"
-    scrollprogress:
-      enable: true
-
-  terms:
-    read: "Read"
-    toc: "Table Of Contents"
-    copyright: "All rights reserved"
-    pageNotFound: "Page not found"
