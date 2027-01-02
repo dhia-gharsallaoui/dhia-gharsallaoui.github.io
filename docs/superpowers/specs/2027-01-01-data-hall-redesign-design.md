@@ -14,7 +14,8 @@ becomes the four-layer stack, a career chart, projects and a contact form.
 
 ## Decisions
 - The site names the April to September 2025 employer Perplex.
-- The photo, About text, hero stats and full skills list are removed.
+- The photo, About text and hero stats are removed.
+- Skills are a list drawn as a cable loom, one fibre per skill (added 2027-01-02).
 - The contact form sends through the existing Web3Forms key, with a honeypot.
 - Small screens get a menu button; the design had no navigation there.
 - Font and images are served from the repo. Analytics, social previews, favicon

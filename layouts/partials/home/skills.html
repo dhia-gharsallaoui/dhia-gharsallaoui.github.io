@@ -1,0 +1,27 @@
+{{- /* One fibre per skill, drawn by loom.js. --o is the order on small screens,
+       where both sides merge into one column. */ -}}
+{{- $areas := .Site.Params.skills -}}
+<section class="skills" id="skills">
+  <canvas id="fibre" aria-hidden="true"></canvas><canvas id="light" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2>Skills</h2>
+    <div class="loom" id="loom">
+      {{- range $side := slice "left" "right" }}
+      <div class="side {{ substr $side 0 1 }}">
+        {{- range $i, $area := $areas }}
+        {{- if eq .side $side }}
+        <section class="area" style="--c:{{ .color }};--o:{{ add $i 1 }}">
+          <h3>{{ .title }}</h3>
+          <ul>
+            {{- range .items }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

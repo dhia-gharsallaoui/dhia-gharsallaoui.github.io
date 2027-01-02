@@ -52,6 +52,136 @@ params:
       text: "Coding agents write and validate the infrastructure code from a plain description. An operations agent detects and triages incidents through read-only, audited tools."
       tools: "Model Context Protocol, LangGraph, LLM gateways, agentic infrastructure-as-code, Python, Rust, TypeScript"
 
+  # One fibre is drawn per item. This order is the order on small screens;
+  # side is the column on wide screens.
+  skills:
+    - title: "GPUs and AI"
+      side: left
+      color: "#ffd000"
+      items:
+        - "NVIDIA H100 and A10G"
+        - "AMD MI300"
+        - "Bare-metal GPU clusters"
+        - "Multi-cloud GPU computing"
+        - "AI workload orchestration"
+        - "Training and inference pipelines"
+        - "nvidia-device-plugin"
+        - "ROCm gpu-operator"
+    - title: "Agents"
+      side: right
+      color: "#ff8a2b"
+      items:
+        - "Model Context Protocol"
+        - "LangGraph"
+        - "LLM and AI gateways"
+        - "Agentic infrastructure"
+        - "Agentic infrastructure-as-code"
+    - title: "Kubernetes"
+      side: left
+      color: "#17c3d3"
+      items:
+        - "Cluster orchestration"
+        - "Operator development"
+        - "AKS"
+        - "Sovereign and edge clusters"
+        - "Cross-cluster communication"
+        - "Helm"
+        - "Docker"
+        - "Temporal"
+    - title: "Networking"
+      side: right
+      color: "#dc62cf"
+      items:
+        - "Cilium and eBPF"
+        - "WireGuard"
+        - "Skupper"
+        - "ExpressRoute"
+        - "Private Link"
+        - "Virtual WAN"
+        - "Azure Firewall"
+        - "Low-latency networking"
+        - "Service discovery"
+        - "Load balancing"
+    - title: "Cloud and bare metal"
+      side: left
+      color: "#dc62cf"
+      items:
+        - "Azure"
+        - "AWS"
+        - "Scaleway"
+        - "Entra ID and workload identity"
+        - "PXE and Redfish provisioning"
+        - "Linux administration"
+        - "systemd"
+        - "ZFS and btrfs"
+    - title: "Automation"
+      side: right
+      color: "#ffd000"
+      items:
+        - "Terraform"
+        - "Pulumi"
+        - "Ansible"
+        - "ArgoCD"
+        - "FluxCD"
+        - "GitHub Actions"
+        - "GitLab CI/CD"
+        - "Jenkins"
+    - title: "Observability"
+      side: left
+      color: "#ffffff"
+      items:
+        - "Prometheus"
+        - "Grafana"
+        - "OpenTelemetry"
+        - "Loki"
+        - "Distributed tracing"
+        - "Alerting and incident response"
+        - "Performance monitoring"
+        - "SLIs and SLOs"
+    - title: "Data"
+      side: right
+      color: "#17c3d3"
+      items:
+        - "PostgreSQL"
+        - "TimescaleDB"
+        - "Redis"
+        - "Kafka"
+        - "NATS"
+        - "Apache Druid"
+        - "JuiceFS"
+        - "Data modeling"
+    - title: "Architecture"
+      side: left
+      color: "#ff8a2b"
+      items:
+        - "Multi-tenant platforms"
+        - "Microservices"
+        - "gRPC services"
+        - "REST APIs"
+        - "Event-driven systems"
+        - "Domain-driven design"
+        - "High availability"
+    - title: "Languages"
+      side: right
+      color: "#ffffff"
+      items:
+        - "Go"
+        - "Python"
+        - "Rust"
+        - "TypeScript"
+        - "Scala"
+        - "Bash"
+    - title: "Embedded"
+      side: right
+      color: "#dc62cf"
+      items:
+        - "ESP32"
+        - "nRF52840"
+        - "Embassy on Rust"
+        - "ESPHome"
+        - "Zigbee"
+        - "Bluetooth LE"
+
   # start and end are "YYYY-MM" and set the bar on the career chart.
   # Leave end out for the current job.
   work:
@@ -83,23 +213,6 @@ params:
         - "Designed the infrastructure for an on-chain trading platform from scratch, on DigitalOcean and OVHcloud."
         - "Built the trading backend in Go, covering live price feeds and order execution."
         - "Built ingestion pipelines that process millions of on-chain transactions a day with sub-second latency."
-    - role: "Blockchain Engineer"
-      company: "ChainsAtlas"
-      start: "2024-03"
-      end: "2025-04"
-      when: "Mar 2024 to Apr 2025"
-      did:
-        - "Built bridges in Go between EVM chains and XRPL, with cryptographic validation and multi-signature transfers."
-        - "Wrote and deployed Solidity contracts, including for the RWAFi protocol."
-        - "Built transaction engines with retries, plus live monitoring for failures."
-    - role: "Software Engineer"
-      company: "idatase GmbH"
-      start: "2024-01"
-      end: "2024-03"
-      when: "Jan to Mar 2024"
-      did:
-        - "Built a data ingestion pipeline with Python, Flask and PostgreSQL."
-        - "Automated testing and deployment with GitHub Actions, Docker Compose and Kubernetes."
     - role: "Solution Architect"
       company: "Skilld"
       start: "2021-08"
@@ -125,6 +238,14 @@ params:
     # style: "flip" puts the picture on the left, "even" narrows it.
     # imageDark is shown with the lights off, imageStill with reduced motion.
     featured:
+      - title: "Kratos Admin UI"
+        url: "https://github.com/dhia-gharsallaoui/kratos-admin-ui"
+        text: "An admin console for Ory Kratos and Hydra. Manage identities, sessions, courier messages and OAuth2 clients without touching the API."
+        tools: "TypeScript, Next.js, Ory"
+        ground: "aqua"
+        image: "img/kratos.webp"
+        width: 1440
+        height: 794
       - title: "Balise"
         url: "https://github.com/dhia-gharsallaoui/balise"
         text: "A knowledge base that AI agents read before they answer. Pages are Markdown in Git. When an agent learns something it files a proposal, and a person accepts, edits or rejects it."
@@ -143,14 +264,6 @@ params:
         imageDark: "img/routeboard-dark.webp"
         width: 1440
         height: 900
-      - title: "Kratos Admin UI"
-        url: "https://github.com/dhia-gharsallaoui/kratos-admin-ui"
-        text: "An admin console for Ory Kratos and Hydra. Manage identities, sessions, courier messages and OAuth2 clients without touching the API."
-        tools: "TypeScript, Next.js, Ory"
-        style: "flip"
-        image: "img/kratos.webp"
-        width: 1440
-        height: 794
     more:
       - title: "AuthGuard"
         url: "https://github.com/dhia-gharsallaoui/authguard"

@@ -25,7 +25,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { let
 
 /* ---------- scene ---------- */
 const canvas = $('scene'), hero = $('hero'), stack = $('stack'), contact = $('contact'), nav = $('nav'), tip = $('tip');
-const grounds = [[hero, 'raceway'], [contact, 'raceway']];
+const grounds = [[hero, 'raceway'], [$('skills'), 'ink'], [contact, 'raceway']];
 const layers = [...document.querySelectorAll('.layer')], word = $('stage-word');
 const ptr = { x: 0, y: 0, tx: 0, ty: 0, px: 0, py: 0, mouse: false };
 function paintNav() {

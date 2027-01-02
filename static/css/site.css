@@ -34,6 +34,8 @@ main{padding-top:60px}
 
 .nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;height:60px;padding-inline:max(clamp(18px,4vw,56px),calc((100% - 1320px)/2));--g:var(--raceway);--i:var(--ink);background:color-mix(in srgb,var(--g) 99.6%,#0000);color:var(--i);font-size:16px}
 .nav[data-g=paper]{--g:var(--paper)}
+.nav[data-g=ink]{--g:#0f0f0f;--i:#fff}
+[data-lights=off] .nav[data-g=ink]{--g:#000}
 .nav :focus-visible{outline-color:var(--i)}
 .nav a{text-decoration:none}
 .nav a:hover{text-decoration:underline}
@@ -83,6 +85,25 @@ main{padding-top:60px}
 
 /* A hair under opaque: some Chrome builds crop a WebGL canvas wrongly when a fully opaque layer covers its top edge. */
 .work,.oss{position:relative;z-index:2;background:color-mix(in srgb,var(--paper) 99.6%,#0000)}
+/* Skills as a cable loom: one fibre per skill leaves the trunk, runs under its area's name and plugs in */
+.skills{position:relative;z-index:2;background:#0f0f0ffe;color:#fff;overflow:clip}
+[data-lights=off] .skills{background:#000000fe}
+.skills canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#light{z-index:1}
+.skills>.in{padding-block:clamp(64px,9vw,128px) clamp(64px,8vw,112px);z-index:2}
+.skills h2{font-size:clamp(42px,6.1vw,96px)}
+.loom{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(28px,3vw,44px)}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.area{display:grid;align-items:center}
+.l .area{grid-template-columns:minmax(0,1fr) 250px;direction:rtl}
+.r .area{grid-template-columns:minmax(0,1fr) 250px}
+.area>*{direction:ltr}
+.area h3{font-size:clamp(20px,1.75vw,27px);padding-inline:var(--pad,130px);margin-top:-26px;text-wrap:balance;transition:opacity .2s}
+.l h3{text-align:right;padding-inline-start:112px}.r h3{padding-inline-end:112px}
+.area ul{list-style:none}.l ul{text-align:right}
+.area li{font-size:17px;line-height:28px;cursor:default;transition:opacity .2s,color .2s}
+.loom.trace .area:not(.hot) li,.loom.trace .area:not(.hot) h3{opacity:.32}
+.area li.hot{color:var(--c)}
 .work>.in{padding-block:clamp(56px,9vw,120px) clamp(40px,6vw,80px)}
 .note{margin-top:14px;color:var(--soft)}
 .axis,.row>summary{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) 190px;column-gap:28px;align-items:center}
@@ -139,12 +160,13 @@ main{padding-top:60px}
 .feat p{margin-top:12px;max-width:27em;text-wrap:pretty}
 .feat h3 a,.list a{text-decoration-thickness:2px}
 .shot{display:block;background:var(--hi);padding:clamp(14px,3vw,44px) 0 0 clamp(14px,3vw,44px);overflow:hidden}
-.flip .shot{background:#12b9c9;padding:clamp(14px,3vw,44px) clamp(14px,3vw,44px) 0 0}
+.shot.aqua{background:#12b9c9}
+.flip .shot{padding:clamp(14px,3vw,44px) clamp(14px,3vw,44px) 0 0}
 .shot img{display:block;width:100%;height:auto;border-start-start-radius:6px}
 .flip .shot img{border-radius:0 6px 0 0}
 .shot .off,[data-lights=off] .shot .on{display:none}
 [data-lights=off] .shot .off{display:block}
-[data-lights=off] .flip img{filter:brightness(.84)}
+[data-lights=off] :is(.aqua,.violet) img{filter:brightness(.84)}
 .list{list-style:none;margin-top:clamp(40px,6vw,80px);border-top:1.5px solid var(--ink)}
 .list li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:6px 28px;padding-block:18px;border-bottom:1px solid var(--line);align-items:baseline}
 .list a{font-weight:640;font-stretch:108%;font-size:19px;letter-spacing:-.01em}
@@ -171,6 +193,21 @@ footer.in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 .lost{min-height:100svh;padding-top:0;display:grid;align-items:center;background:var(--raceway)}
 .lost .lead{margin-top:22px}
 
+/* Narrower laptops: tighten the columns so area names stay clear of the fibres. */
+@media(max-width:1400px){
+  .l .area,.r .area{grid-template-columns:minmax(0,1fr) 226px}
+  .l h3{padding-inline-start:94px}.r h3{padding-inline-end:94px}
+  .area li{font-size:16px}
+}
+/* Keep this width in step with loom.js. */
+@media(max-width:1270px){
+  .skills h2{padding-inline-start:96px}
+  .loom{display:flex;flex-direction:column;gap:30px}.side{display:contents}
+  .area,.l .area,.r .area{order:var(--o);display:block;direction:ltr;padding-inline-start:var(--pad,104px)}
+  .area h3,.l h3,.r h3{text-align:start;padding:0;margin:0 0 calc(var(--n,8)*var(--sp,1px) + 22px);font-size:24px}
+  .area ul,.l ul{text-align:start;display:flex;flex-wrap:wrap;gap:2px 18px}
+  .area li{font-size:16px;line-height:27px}
+}
 @media(max-width:1060px){
   .axis,.row>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:12px}
   .axis div{grid-column:1/-1}
